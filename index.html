@@ -1,1 +1,1304 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plagiarisme - Muhamad Deri Saputra</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #14243a;
+            --navy-light: #203752;
+            --gold: #c7a66a;
+            --cream: #f7f5f0;
+            --text: #343b45;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.85;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: var(--navy);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            color: var(--gold) !important;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .nav-link {
+            color: #e8e8e8 !important;
+            font-size: 13px;
+        }
+
+        /* COVER */
+        .cover {
+            min-height: 570px;
+            background:
+                radial-gradient(circle at 80% 20%, #304766 0%, transparent 35%),
+                linear-gradient(135deg, #101e32, #203752);
+            color: white;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover::after {
+            content: "“";
+            position: absolute;
+            right: 7%;
+            bottom: -150px;
+            font-family: Georgia, serif;
+            font-size: 450px;
+            color: rgba(255,255,255,.035);
+        }
+
+        .cover-line {
+            width: 65px;
+            height: 4px;
+            background: var(--gold);
+            margin-bottom: 25px;
+        }
+
+        .cover h1 {
+            font-size: clamp(55px, 10vw, 100px);
+            font-weight: 800;
+            letter-spacing: 3px;
+            line-height: 1.1;
+        }
+
+        .cover-subtitle {
+            color: #d5c6a6;
+            font-size: 18px;
+            max-width: 600px;
+        }
+
+        .cover-author {
+            margin-top: 55px;
+            letter-spacing: 2px;
+            font-size: 13px;
+            color: #d5dce6;
+        }
+
+        /* GENERAL */
+        .section-title {
+            color: var(--navy);
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .gold-line {
+            width: 45px;
+            height: 3px;
+            background: var(--gold);
+            margin-bottom: 25px;
+        }
+
+        .content-section {
+            padding: 75px 0;
+        }
+
+        .chapter-label {
+            color: var(--gold);
+            font-weight: 700;
+            letter-spacing: 3px;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .chapter-heading {
+            color: var(--navy);
+            font-size: clamp(28px, 5vw, 42px);
+            margin-bottom: 15px;
+        }
+
+        .chapter-intro {
+            color: #777;
+            max-width: 750px;
+            margin-bottom: 35px;
+        }
+
+        .article-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            border: 1px solid #eeeae2;
+            box-shadow: 0 5px 20px rgba(20,36,58,.035);
+        }
+
+        .article-card h3 {
+            color: var(--navy);
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .article-card p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        .article-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* TABLE OF CONTENTS */
+        .toc-card {
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            border: 1px solid #eeeae2;
+            box-shadow: 0 8px 25px rgba(20,36,58,.04);
+        }
+
+        .toc-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 10px;
+            text-decoration: none;
+            color: var(--text);
+            border-bottom: 1px solid #eee;
+            transition: .2s;
+        }
+
+        .toc-link:hover {
+            color: #a17e42;
+            padding-left: 18px;
+        }
+
+        .toc-number {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        /* QUOTE */
+        .quote-box {
+            background: var(--navy);
+            color: white;
+            padding: 35px;
+            border-radius: 12px;
+            border-left: 5px solid var(--gold);
+            margin: 30px 0;
+        }
+
+        .quote-box p {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            margin: 0;
+        }
+
+        /* EXAMPLE */
+        .example-box {
+            background: #f8f5ee;
+            border-left: 4px solid var(--gold);
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 18px;
+        }
+
+        .example-box strong {
+            color: var(--navy);
+        }
+
+        /* DIVIDER */
+        .chapter-divider {
+            border: 0;
+            border-top: 1px solid #ddd5c5;
+            margin: 0;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--navy);
+            color: #d6dce4;
+            padding: 35px 0;
+            text-align: center;
+        }
+
+        footer strong {
+            color: var(--gold);
+        }
+
+        footer a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--gold);
+        }
+
+        /* BACK TO TOP */
+        .back-top {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 45px;
+            height: 45px;
+            background: var(--gold);
+            color: var(--navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 22px;
+            z-index: 99;
+            box-shadow: 0 4px 12px rgba(0,0,0,.2);
+        }
+
+        @media (max-width: 576px) {
+            .content-section {
+                padding: 50px 0;
+            }
+
+            .article-card, .toc-card {
+                padding: 22px;
+            }
+
+            .cover {
+                min-height: 500px;
+            }
+        }
+
+        @media print {
+            .navbar, .back-top, .no-print {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+                font-size: 11pt;
+            }
+
+            .cover {
+                min-height: 95vh;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            .article-card {
+                box-shadow: none;
+                break-inside: avoid;
+            }
+
+            .content-section {
+                padding: 35px 0;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top no-print">
+    <div class="container">
+        <a class="navbar-brand" href="#top">PLAGIARISME.</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#pengantar">Pengantar</a></li>
+                <li class="nav-item"><a class="nav-link" href="#daftar-isi">Daftar Isi</a></li>
+                <li class="nav-item"><a class="nav-link" href="#bab1">Bab 1</a></li>
+                <li class="nav-item"><a class="nav-link" href="#bab2">Bab 2</a></li>
+                <li class="nav-item"><a class="nav-link" href="#bab3">Bab 3</a></li>
+                <li class="nav-item"><a class="nav-link" href="#bab4">Bab 4</a></li>
+                <li class="nav-item"><a class="nav-link" href="#bab5">Bab 5</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- COVER -->
+<header class="cover" id="cover">
+    <div class="container position-relative" style="z-index:2;">
+        <div class="cover-line"></div>
+        <p class="text-uppercase mb-3" style="letter-spacing:5px;color:#c7a66a;">
+            Buku Edukasi & Literasi Akademik
+        </p>
+
+        <h1>PLAGIARISME</h1>
+
+        <p class="cover-subtitle mt-4">
+            Memahami, Mengenali, dan Menghindari Penjiplakan Karya
+        </p>
+
+        <p class="cover-author">
+            DITULIS OLEH<br>
+            <strong class="text-white fs-6">MUHAMAD DERI SAPUTRA</strong>
+        </p>
+    </div>
+</header>
+
+<!-- PENGANTAR -->
+<section class="content-section" id="pengantar">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="chapter-label">PEMBUKA</div>
+                <h2 class="section-title">Kata Pengantar</h2>
+                <div class="gold-line"></div>
+
+                <p class="text-secondary" style="text-align:justify;">
+                    Puji syukur ke hadirat Tuhan Yang Maha Esa karena buku
+                    berjudul "Plagiarisme: Memahami, Mengenali, dan
+                    Menghindari Penjiplakan Karya" dapat disusun sebagai
+                    bahan bacaan dan pembelajaran bagi masyarakat,
+                    khususnya pelajar dan mahasiswa.
+                </p>
+
+                <p class="text-secondary" style="text-align:justify;">
+                    Perkembangan teknologi membuat informasi semakin mudah
+                    diperoleh. Namun, kemudahan tersebut juga menghadirkan
+                    tantangan berupa penggunaan karya orang lain tanpa
+                    memberikan pengakuan yang semestinya. Oleh karena itu,
+                    pemahaman mengenai plagiarisme menjadi semakin penting.
+                </p>
+
+                <p class="text-secondary" style="text-align:justify;">
+                    Buku ini membahas pengertian, jenis, penyebab, dampak,
+                    serta cara menghindari plagiarisme. Materi disampaikan
+                    dengan bahasa sederhana agar dapat dipahami oleh
+                    berbagai kalangan pembaca.
+                </p>
+
+                <p class="text-secondary" style="text-align:justify;">
+                    Penulis berharap buku ini dapat menambah wawasan dan
+                    meningkatkan kesadaran pembaca mengenai pentingnya
+                    kejujuran serta tanggung jawab dalam menghasilkan karya.
+                    Kritik dan saran yang membangun tentu sangat diharapkan
+                    untuk penyempurnaan buku ini.
+                </p>
+
+                <p class="text-end mt-4">
+                    <strong>Penulis,</strong><br>
+                    Muhamad Deri Saputra
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr class="chapter-divider">
+
+<!-- DAFTAR ISI -->
+<section class="content-section" id="daftar-isi">
+    <div class="container">
+        <div class="text-center mb-4">
+            <div class="chapter-label">ISI BUKU</div>
+            <h2 class="section-title">Daftar Isi</h2>
+            <div class="gold-line mx-auto"></div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="toc-card">
+                    <a href="#pengantar" class="toc-link">
+                        <span class="toc-number">00</span>
+                        <span>Kata Pengantar</span>
+                    </a>
+                    <a href="#bab1" class="toc-link">
+                        <span class="toc-number">01</span>
+                        <span>Mengenal Plagiarisme</span>
+                    </a>
+                    <a href="#bab2" class="toc-link">
+                        <span class="toc-number">02</span>
+                        <span>Jenis dan Bentuk Plagiarisme</span>
+                    </a>
+                    <a href="#bab3" class="toc-link">
+                        <span class="toc-number">03</span>
+                        <span>Penyebab dan Dampak Plagiarisme</span>
+                    </a>
+                    <a href="#bab4" class="toc-link">
+                        <span class="toc-number">04</span>
+                        <span>Cara Menghindari Plagiarisme</span>
+                    </a>
+                    <a href="#bab5" class="toc-link">
+                        <span class="toc-number">05</span>
+                        <span>Membangun Budaya Kejujuran Akademik</span>
+                    </a>
+                    <a href="#penutup" class="toc-link">
+                        <span class="toc-number">06</span>
+                        <span>Penutup dan Daftar Pustaka</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr class="chapter-divider">
+
+<!-- BAB 1 -->
+<section class="content-section" id="bab1">
+    <div class="container">
+        <div class="chapter-label">BAB 01</div>
+        <h2 class="chapter-heading">Mengenal Plagiarisme</h2>
+        <p class="chapter-intro">
+            Memahami dasar-dasar plagiarisme serta alasan mengapa
+            tindakan ini menjadi persoalan penting dalam dunia pendidikan
+            dan kehidupan digital.
+        </p>
+
+        <div class="article-card">
+            <h3>1.1 Pengertian Plagiarisme</h3>
+            <p>
+                Plagiarisme merupakan tindakan mengambil atau menggunakan
+                ide, tulisan, pendapat, maupun hasil karya orang lain tanpa
+                memberikan pengakuan atau mencantumkan sumber aslinya.
+                Tindakan ini membuat karya orang lain seolah-olah merupakan
+                hasil pemikiran sendiri.
+            </p>
+            <p>
+                Dalam dunia pendidikan, plagiarisme sering ditemukan pada
+                tugas sekolah, makalah, laporan, hingga karya ilmiah.
+                Contohnya adalah seseorang yang mengambil tulisan dari
+                internet, kemudian menyalinnya ke dalam tugas tanpa
+                mencantumkan nama penulis atau sumber informasi tersebut.
+            </p>
+            <p>
+                Plagiarisme tidak hanya berkaitan dengan menyalin tulisan
+                secara langsung. Mengambil gagasan atau pemikiran seseorang
+                tanpa memberikan pengakuan yang sesuai juga termasuk
+                bentuk plagiarisme.
+            </p>
+        </div>
+
+        <div class="article-card">
+            <h3>1.2 Mengapa Plagiarisme Menjadi Masalah?</h3>
+            <p>
+                Plagiarisme menjadi masalah karena bertentangan dengan
+                nilai kejujuran dan tanggung jawab. Setiap karya yang
+                dibuat seseorang merupakan hasil pemikiran, usaha, dan
+                proses kreatif yang seharusnya dihargai.
+            </p>
+            <p>
+                Ketika seseorang mengambil karya orang lain tanpa izin
+                atau pengakuan yang semestinya, ia tidak menghargai
+                usaha pembuat karya tersebut.
+            </p>
+            <p>
+                Dalam lingkungan pendidikan, plagiarisme juga dapat
+                menghambat proses belajar. Seorang pelajar atau mahasiswa
+                seharusnya mengembangkan kemampuan berpikir, memahami
+                materi, dan menyampaikan pendapat sendiri.
+            </p>
+        </div>
+
+        <div class="article-card">
+            <h3>1.3 Plagiarisme di Era Digital</h3>
+            <p>
+                Perkembangan teknologi internet membuat informasi semakin
+                mudah ditemukan. Berbagai artikel, jurnal, buku digital,
+                dan karya lainnya dapat diakses dalam waktu singkat.
+            </p>
+            <p>
+                Kemudahan tersebut memberikan manfaat besar bagi kegiatan
+                belajar dan penelitian. Namun, di sisi lain, internet juga
+                membuat tindakan plagiarisme semakin mudah dilakukan.
+            </p>
+            <p>
+                Seseorang dapat menyalin tulisan dari website atau
+                mengambil informasi dari media sosial tanpa mencantumkan
+                sumbernya. Bahkan, penggunaan teknologi kecerdasan buatan
+                atau Artificial Intelligence (AI) juga dapat menimbulkan
+                masalah apabila hasil yang diperoleh langsung digunakan
+                tanpa diperiksa dan dipertanggungjawabkan.
+            </p>
+            <p>
+                Oleh karena itu, kemampuan menggunakan informasi secara
+                bijak menjadi hal yang sangat penting.
+            </p>
+        </div>
+
+        <div class="article-card">
+            <h3>1.4 Contoh Plagiarisme dalam Kehidupan Sehari-hari</h3>
+            <p>Beberapa contoh plagiarisme yang sering terjadi antara lain:</p>
+            <ul>
+                <li>Menyalin artikel dari internet untuk tugas tanpa mencantumkan sumber.</li>
+                <li>Mengambil jawaban teman dan mengakuinya sebagai hasil pekerjaan sendiri.</li>
+                <li>Menggunakan ide seseorang dalam tulisan tanpa memberikan pengakuan.</li>
+                <li>Mengambil gambar atau desain milik orang lain tanpa mencantumkan pembuatnya.</li>
+                <li>Menggunakan sebagian besar tulisan orang lain dengan hanya mengganti beberapa kata.</li>
+            </ul>
+            <p>
+                Dari contoh tersebut, dapat dipahami bahwa plagiarisme
+                bisa terjadi dalam berbagai bentuk dan tidak terbatas
+                pada lingkungan akademik saja.
+            </p>
+        </div>
+    </div>
+</section>
+
+<hr class="chapter-divider">
+
+<!-- BAB 2 -->
+<section class="content-section" id="bab2">
+    <div class="container">
+        <div class="chapter-label">BAB 02</div>
+        <h2 class="chapter-heading">Jenis dan Bentuk Plagiarisme</h2>
+        <p class="chapter-intro">
+            Mengenali berbagai bentuk penjiplakan agar lebih berhati-hati
+            ketika menggunakan informasi dan karya milik orang lain.
+        </p>
+
+        <div class="article-card">
+            <h3>2.1 Plagiarisme Langsung</h3>
+            <p>
+                Plagiarisme langsung adalah tindakan menyalin tulisan
+                atau karya orang lain secara utuh maupun sebagian tanpa
+                mencantumkan sumbernya.
+            </p>
+            <p>
+                Contohnya, seorang mahasiswa mengambil beberapa paragraf
+                dari sebuah artikel di internet dan memasukkannya ke
+                dalam makalah tanpa menggunakan tanda kutip maupun
+                menyebutkan penulis aslinya.
+            </p>
+            <p>
+                Jenis plagiarisme ini termasuk yang paling mudah dikenali
+                karena terdapat kesamaan tulisan secara langsung.
+            </p>
+        </div>
+
+        <div class="article-card">
+            <h3>2.2 Plagiarisme Tidak Langsung</h3>
+            <p>
+                Plagiarisme tidak langsung terjadi ketika seseorang
+                mengambil ide atau pemikiran orang lain, kemudian
+                mengubah susunan kalimatnya tanpa memberikan sumber
+                yang jelas.
+            </p>
+            <p>
+                Misalnya, seseorang membaca sebuah artikel mengenai
+                dampak teknologi terhadap pendidikan. Setelah memahami
+                isinya, ia menulis ulang menggunakan bahasa sendiri,
+                tetapi tidak mencantumkan sumber artikel tersebut.
+            </p>
+            <p>
+                Walaupun kalimatnya sudah berbeda, gagasan yang digunakan
+                tetap berasal dari orang lain. Karena itu, sumbernya
+                tetap perlu dicantumkan.
+            </p>
+        </div>
+
+        <div class="article-card">
+            <h3>2.3 Self-Plagiarism atau Plagiarisme Diri Sendiri</h3>
+            <p>
+                Self-plagiarism merupakan penggunaan kembali karya sendiri
+                yang sebelumnya telah dipublikasikan atau diserahkan
+                untuk suatu keperluan, tanpa memberikan keterangan bahwa
+                karya tersebut pernah digunakan.
+            </p>
+            <p>
+                Sebagai contoh, seorang mahasiswa menggunakan kembali
+                makalah yang pernah dikumpulkan pada mata kuliah
+                sebelumnya untuk tugas baru, tanpa meminta persetujuan
+                dosen atau menjelaskan penggunaan ulang tersebut.
+            </p>
+            <p>
+                Meskipun karya tersebut dibuat sendiri, penggunaannya
+                tetap harus memperhatikan aturan akademik dan ketentuan
+                yang berlaku.
+            </p>
+        </div>
+
+        <div class="article-card">
+            <h3>2.4 Plagiarisme Ide</h3>
+            <p>
+                Plagiarisme ide terjadi ketika seseorang menggunakan
+                gagasan, konsep, atau pemikiran orang lain tanpa
+                memberikan pengakuan kepada pencetusnya.
+            </p>
+            <p>
+                Contohnya adalah seseorang yang mengambil konsep bisnis
+                dari hasil penelitian orang lain, kemudian
+                mempresentasikannya seolah-olah merupakan ide yang
+                sepenuhnya berasal dari dirinya.
+            </p>
+            <p>
+                Jenis plagiarisme ini terkadang sulit dikenali karena
+                tidak selalu melibatkan kesamaan kata atau kalimat.
+            </p>
+        </div>
+
+        <div class="article-card">
+            <h3>2.5 Plagiarisme Karya Digital</h3>
+            <p>
+                Plagiarisme juga dapat terjadi pada karya digital seperti
+                foto, video, desain grafis, ilustrasi, musik, dan konten
+                media sosial.
+            </p>
+            <p>
+                Misalnya, seseorang mengambil desain poster milik orang
+                lain, menghapus identitas pembuatnya, lalu mengunggah
+                kembali dengan mengaku sebagai pembuat desain tersebut.
+            </p>
+            <p>
+                Dalam dunia digital, penting untuk memahami bahwa karya
+                yang tersedia secara bebas di internet bukan berarti
+                boleh digunakan tanpa aturan. Penggunaannya tetap harus
+                memperhatikan hak cipta, lisensi, dan ketentuan pemilik
+                karya.
+            </p>
+        </div>
+
+        <div class="article-card">
+            <h3>2.6 Contoh Kasus Plagiarisme</h3>
+            <p>
+                Seorang mahasiswa mendapatkan tugas membuat artikel
+                mengenai perkembangan bisnis digital. Karena memiliki
+                waktu yang terbatas, ia mencari artikel melalui internet
+                dan menemukan tulisan yang sesuai dengan topik tugasnya.
+            </p>
+            <p>
+                Mahasiswa tersebut kemudian menyalin hampir seluruh isi
+                artikel dan hanya mengganti beberapa kata. Setelah itu,
+                tulisan dikumpulkan sebagai hasil pekerjaannya sendiri
+                tanpa mencantumkan sumber.
+            </p>
+            <p>
+                Tindakan tersebut termasuk plagiarisme karena mahasiswa
+                tidak memberikan pengakuan terhadap penulis asli.
+            </p>
+            <p>
+                Kasus tersebut menunjukkan bahwa keterbatasan waktu dan
+                keinginan menyelesaikan tugas dengan cepat bukan alasan
+                untuk mengambil karya orang lain tanpa pengakuan.
+            </p>
+        </div>
+    </div>
+</section>
+
+<hr class="chapter-divider">
+
+<!-- BAB 3 -->
+<section class="content-section" id="bab3">
+    <div class="container">
+        <div class="chapter-label">BAB 03</div>
+        <h2 class="chapter-heading">Penyebab dan Dampak Plagiarisme</h2>
+        <p class="chapter-intro">
+            Memahami faktor yang mendorong terjadinya plagiarisme
+            serta dampaknya terhadap individu dan lingkungan pendidikan.
+        </p>
+
+        <div class="article-card">
+            <h3>3.1 Penyebab Terjadinya Plagiarisme</h3>
+            <p>
+                Plagiarisme dapat terjadi karena berbagai alasan.
+                Sebagian orang melakukannya secara sengaja, sementara
+                sebagian lainnya mungkin belum memahami aturan penulisan
+                dan penggunaan sumber informasi.
+            </p>
+
+            <p><strong>a. Kurangnya Pemahaman</strong></p>
+            <p>
+                Sebagian pelajar dan mahasiswa belum memahami cara
+                mengutip, melakukan parafrasa, dan menuliskan daftar
+                pustaka dengan benar. Akibatnya, mereka terkadang
+                menggunakan tulisan orang lain tanpa menyadari bahwa
+                tindakan tersebut termasuk plagiarisme.
+            </p>
+
+            <p><strong>b. Tekanan Akademik</strong></p>
+            <p>
+                Tugas yang banyak, tenggat waktu yang singkat, serta
+                tuntutan mendapatkan nilai tinggi dapat membuat seseorang
+                mencari jalan pintas. Salah satu cara yang keliru adalah
+                mengambil pekerjaan orang lain agar tugas dapat
+                diselesaikan dengan cepat.
+            </p>
+
+            <p><strong>c. Kemudahan Akses Internet</strong></p>
+            <p>
+                Internet menyediakan banyak informasi yang dapat disalin
+                dengan mudah. Hal ini membuat seseorang lebih mudah
+                tergoda untuk menggunakan tulisan yang sudah tersedia
+                dibandingkan membuat tulisan sendiri.
+            </p>
+
+            <p><strong>d. Kurangnya Rasa Percaya Diri</strong></p>
+            <p>
+                Ada orang yang merasa kesulitan menyampaikan pendapat
+                menggunakan bahasa sendiri. Mereka akhirnya lebih
+                memilih menyalin tulisan orang lain karena menganggap
+                hasilnya lebih baik.
+            </p>
+
+            <p><strong>e. Penyalahgunaan Teknologi AI</strong></p>
+            <p>
+                Teknologi AI dapat membantu mencari ide, memahami materi,
+                dan menyusun tulisan. Namun, penggunaan AI tanpa proses
+                pemeriksaan dan pengembangan pemikiran sendiri dapat
+                menimbulkan masalah akademik.
+            </p>
+            <p>
+                Menggunakan hasil AI secara langsung tanpa memahami
+                isinya atau tanpa mengikuti aturan penggunaan AI dari
+                lembaga pendidikan dapat mengurangi keaslian dan
+                tanggung jawab dalam berkarya.
+            </p>
+        </div>
+
+        <div class="article-card">
+            <h3>3.2 Dampak Plagiarisme bagi Pelajar dan Mahasiswa</h3>
+            <p>
+                Plagiarisme memberikan dampak negatif terhadap proses
+                pendidikan, di antaranya:
+            </p>
+            <ul>
+                <li><strong>Menghambat kemampuan berpikir:</strong> Seseorang menjadi kurang terbiasa mengembangkan ide dan menyelesaikan masalah secara mandiri.</li>
+                <li><strong>Menurunkan kualitas pembelajaran:</strong> Hasil tugas tidak lagi mencerminkan kemampuan dan pemahaman sebenarnya.</li>
+                <li><strong>Mengurangi kepercayaan:</strong> Dosen, guru, maupun orang lain dapat kehilangan kepercayaan terhadap seseorang yang terbukti melakukan plagiarisme.</li>
+                <li><strong>Menimbulkan sanksi akademik:</strong> Pelaku dapat memperoleh teguran, pengurangan nilai, pembatalan tugas, atau sanksi lain sesuai peraturan lembaga pendidikan.</li>
+            </ul>
+        </div>
+
+        <div class="article-card">
+            <h3>3.3 Dampak Plagiarisme bagi Penulis Asli</h3>
+            <p>
+                Plagiarisme juga merugikan orang yang menghasilkan karya
+                asli. Waktu, tenaga, dan pemikiran yang telah dikeluarkan
+                untuk menciptakan sebuah karya menjadi tidak dihargai.
+            </p>
+            <p>
+                Selain itu, penggunaan karya tanpa izin atau tanpa
+                memenuhi ketentuan lisensi dapat menimbulkan persoalan
+                hukum terkait hak cipta.
+            </p>
+        </div>
+
+        <div class="article-card">
+            <h3>3.4 Dampak Plagiarisme bagi Masyarakat</h3>
+            <p>
+                Dalam lingkup yang lebih luas, plagiarisme dapat
+                mengurangi kepercayaan masyarakat terhadap dunia
+                pendidikan, penelitian, dan industri kreatif.
+            </p>
+            <p>
+                Jika tindakan tersebut dianggap biasa, masyarakat akan
+                semakin sulit membedakan karya yang benar-benar asli
+                dengan karya yang hanya meniru hasil orang lain.
+            </p>
+            <p>
+                Hal ini dapat menghambat perkembangan kreativitas,
+                inovasi, dan budaya menghargai ilmu pengetahuan.
+            </p>
+        </div>
+
+        <div class="article-card">
+            <h3>3.5 Pentingnya Kesadaran terhadap Plagiarisme</h3>
+            <p>
+                Mencegah plagiarisme bukan hanya tentang menghindari
+                hukuman. Hal yang lebih penting adalah membangun
+                kesadaran bahwa setiap karya memiliki nilai dan proses
+                pembuatannya perlu dihargai.
+            </p>
+            <p>
+                Kejujuran harus menjadi dasar dalam kegiatan belajar,
+                penelitian, maupun pekerjaan. Dengan demikian, seseorang
+                dapat menghasilkan karya yang lebih berkualitas dan
+                dapat dipertanggungjawabkan.
+            </p>
+        </div>
+    </div>
+</section>
+
+<hr class="chapter-divider">
+
+<!-- BAB 4 -->
+<section class="content-section" id="bab4">
+    <div class="container">
+        <div class="chapter-label">BAB 04</div>
+        <h2 class="chapter-heading">Cara Menghindari Plagiarisme</h2>
+        <p class="chapter-intro">
+            Langkah praktis untuk menghasilkan karya yang jujur,
+            bertanggung jawab, dan menghargai sumber informasi.
+        </p>
+
+        <div class="article-card">
+            <h3>4.1 Memahami Sumber Informasi</h3>
+            <p>
+                Langkah pertama adalah memahami bahwa informasi yang
+                ditemukan di buku, jurnal, website, maupun media lainnya
+                memiliki sumber dan pemilik.
+            </p>
+            <p>
+                Ketika menggunakan informasi tersebut dalam sebuah
+                tulisan, kita perlu mencantumkan sumbernya agar pembaca
+                mengetahui dari mana informasi diperoleh.
+            </p>
+            <p>
+                Biasakan mencatat nama penulis, judul tulisan, tahun
+                penerbitan, dan alamat sumber ketika melakukan kegiatan
+                pencarian informasi.
+            </p>
+        </div>
+
+        <div class="article-card">
+            <h3>4.2 Menggunakan Teknik Parafrasa</h3>
+            <p>
+                Parafrasa adalah teknik menyampaikan kembali gagasan dari
+                sumber lain menggunakan susunan kalimat dan bahasa sendiri
+                tanpa mengubah makna utamanya.
+            </p>
+
+            <div class="example-box">
+                <p><strong>Kalimat sumber:</strong></p>
+                <p>
+                    "Teknologi digital memberikan kemudahan bagi masyarakat
+                    dalam memperoleh informasi dan melakukan komunikasi."
+                </p>
+                <hr>
+                <p><strong>Hasil parafrasa:</strong></p>
+                <p>
+                    "Melalui perkembangan teknologi digital, masyarakat
+                    dapat berkomunikasi dan mendapatkan informasi dengan
+                    lebih mudah."
+                </p>
+            </div>
+
+            <p class="mt-3">
+                Kedua kalimat tersebut memiliki makna yang serupa, tetapi
+                susunan katanya berbeda.
+            </p>
+            <p>
+                Hal yang perlu diperhatikan adalah parafrasa bukan sekadar
+                mengganti beberapa kata dengan sinonim. Kita harus
+                memahami isi sumber terlebih dahulu, kemudian
+                menyampaikannya kembali dengan pemahaman sendiri.
+                Sumber asli tetap harus dicantumkan.
+            </p>
+        </div>
+
+        <div class="article-card">
+            <h3>4.3 Menggunakan Kutipan dengan Benar</h3>
+            <p>
+                Kutipan merupakan penggunaan pernyataan atau kalimat dari
+                sumber lain dalam sebuah tulisan.
+            </p>
+            <p>
+                Kutipan langsung menggunakan kalimat asli dari sumber
+                dan biasanya ditandai dengan tanda kutip serta
+                mencantumkan identitas sumber sesuai gaya sitasi yang
+                digunakan.
+            </p>
+            <p>
+                Sementara itu, kutipan tidak langsung menyampaikan
+                kembali gagasan penulis lain menggunakan bahasa sendiri.
+            </p>
+            <p>
+                Keduanya memiliki fungsi yang sama, yaitu memberikan
+                penghargaan terhadap sumber informasi yang digunakan.
+            </p>
+        </div>
+
+        <div class="article-card">
+            <h3>4.4 Membuat Daftar Pustaka</h3>
+            <p>
+                Daftar pustaka adalah bagian yang berisi informasi
+                mengenai sumber-sumber yang digunakan dalam penyusunan
+                tulisan.
+            </p>
+            <p>
+                Daftar pustaka membantu pembaca menemukan sumber asli
+                dan memeriksa kebenaran informasi yang disampaikan.
+            </p>
+
+            <div class="example-box">
+                <strong>Contoh referensi buku:</strong>
+                <p>Nama Penulis. (Tahun). <em>Judul Buku</em>. Penerbit.</p>
+                <hr>
+                <strong>Contoh referensi website:</strong>
+                <p>Nama Penulis. (Tahun). Judul Artikel. Nama Website. URL.</p>
+            </div>
+
+            <p class="mt-3">
+                Dalam penulisan akademik, format daftar pustaka dapat
+                mengikuti gaya tertentu seperti APA, IEEE, atau MLA
+                sesuai ketentuan yang diberikan.
+            </p>
+        </div>
+
+        <div class="article-card">
+            <h3>4.5 Menggunakan Aplikasi Pemeriksa Plagiarisme</h3>
+            <p>
+                Saat ini terdapat berbagai aplikasi yang dapat membantu
+                memeriksa tingkat kesamaan tulisan dengan dokumen lain.
+            </p>
+            <ul>
+                <li><strong>Turnitin:</strong> Digunakan dalam lingkungan pendidikan untuk membantu memeriksa kesamaan tulisan.</li>
+                <li><strong>Grammarly:</strong> Memiliki fitur pemeriksaan penulisan dan beberapa fitur pemeriksaan orisinalitas sesuai paket layanan.</li>
+                <li><strong>Plagiarism Checker:</strong> Berbagai layanan pemeriksa kesamaan teks yang tersedia secara daring.</li>
+            </ul>
+            <p>
+                Namun, hasil pemeriksaan aplikasi tidak selalu
+                menunjukkan bahwa seseorang melakukan plagiarisme.
+                Kesamaan kata dapat terjadi karena penggunaan istilah
+                umum, kutipan yang benar, atau daftar pustaka.
+            </p>
+            <p>
+                Oleh karena itu, hasil pemeriksaan perlu ditinjau
+                kembali dan tidak boleh dijadikan satu-satunya dasar
+                untuk menentukan adanya plagiarisme.
+            </p>
+        </div>
+
+        <div class="article-card">
+            <h3>4.6 Menggunakan AI secara Bertanggung Jawab</h3>
+            <p>
+                Kecerdasan buatan dapat menjadi alat bantu dalam kegiatan
+                belajar dan menulis. AI dapat digunakan untuk mencari
+                inspirasi, memahami konsep yang sulit, memperbaiki
+                struktur tulisan, maupun menemukan alternatif
+                penyampaian kalimat.
+            </p>
+            <p>
+                Meskipun demikian, pengguna tetap harus memahami dan
+                memeriksa informasi yang dihasilkan AI. Jangan langsung
+                menganggap semua informasi yang diberikan benar.
+            </p>
+            <p>
+                Selain itu, penggunaan AI perlu mengikuti aturan dari
+                sekolah, kampus, atau pihak yang memberikan tugas.
+                Jika diwajibkan, penggunaan AI juga harus dijelaskan
+                secara transparan.
+            </p>
+            <p>
+                AI sebaiknya digunakan sebagai alat pendukung, bukan
+                sebagai pengganti proses berpikir dan tanggung jawab
+                penulis.
+            </p>
+        </div>
+
+        <div class="article-card">
+            <h3>4.7 Membiasakan Diri Menulis Secara Mandiri</h3>
+            <p>
+                Cara paling efektif untuk menghindari plagiarisme
+                adalah membiasakan diri membuat tulisan berdasarkan
+                pemahaman sendiri.
+            </p>
+            <p>
+                Tidak masalah jika tulisan pertama masih sederhana
+                atau belum sempurna. Kemampuan menulis akan berkembang
+                seiring bertambahnya latihan dan pengalaman.
+            </p>
+            <p>
+                Dengan membiasakan diri berpikir secara mandiri,
+                seseorang dapat menghasilkan karya yang lebih orisinal
+                dan memiliki karakter tersendiri.
+            </p>
+        </div>
+    </div>
+</section>
+
+<hr class="chapter-divider">
+
+<!-- BAB 5 -->
+<section class="content-section" id="bab5">
+    <div class="container">
+        <div class="chapter-label">BAB 05</div>
+        <h2 class="chapter-heading">Membangun Budaya Kejujuran Akademik</h2>
+        <p class="chapter-intro">
+            Menumbuhkan kebiasaan jujur, bertanggung jawab, dan
+            menghargai hasil pemikiran orang lain dalam dunia pendidikan.
+        </p>
+
+        <div class="article-card">
+            <h3>5.1 Pengertian Kejujuran Akademik</h3>
+            <p>
+                Kejujuran akademik merupakan sikap bertanggung jawab
+                dan jujur dalam melaksanakan kegiatan pendidikan,
+                penelitian, serta menghasilkan karya ilmiah.
+            </p>
+            <p>
+                Sikap ini mencakup beberapa nilai penting, seperti
+                kejujuran, keadilan, tanggung jawab, rasa hormat terhadap
+                karya orang lain, dan keberanian mengakui kesalahan.
+            </p>
+            <p>
+                Dalam dunia pendidikan, kejujuran akademik menjadi
+                dasar untuk menciptakan lingkungan belajar yang sehat
+                dan berkualitas.
+            </p>
+        </div>
+
+        <div class="article-card">
+            <h3>5.2 Pentingnya Menghargai Karya Orang Lain</h3>
+            <p>
+                Setiap karya memiliki proses dan usaha di balik
+                pembuatannya. Oleh karena itu, menghargai karya orang
+                lain merupakan bagian penting dalam membangun budaya
+                akademik.
+            </p>
+            <p>
+                Menghargai karya tidak selalu berarti harus memberikan
+                pujian. Salah satu bentuk penghargaan yang paling
+                sederhana adalah mencantumkan sumber ketika menggunakan
+                informasi atau gagasan dari orang lain.
+            </p>
+            <p>
+                Dengan melakukan hal tersebut, kita menunjukkan bahwa
+                hasil pemikiran orang lain memiliki nilai dan layak
+                mendapatkan pengakuan.
+            </p>
+        </div>
+
+        <div class="article-card">
+            <h3>5.3 Peran Mahasiswa dalam Mencegah Plagiarisme</h3>
+            <p>
+                Mahasiswa memiliki tanggung jawab untuk menjaga
+                kejujuran dalam kegiatan akademik. Beberapa langkah
+                yang dapat dilakukan antara lain:
+            </p>
+            <ol>
+                <li>Mengerjakan tugas berdasarkan pemahaman sendiri.</li>
+                <li>Mencari referensi dari sumber yang terpercaya.</li>
+                <li>Mencantumkan sumber informasi dengan benar.</li>
+                <li>Tidak menyalin pekerjaan teman.</li>
+                <li>Menggunakan teknologi secara bijak.</li>
+                <li>Memeriksa kembali tulisan sebelum dikumpulkan.</li>
+            </ol>
+            <p>
+                Kebiasaan tersebut dapat membantu mahasiswa membangun
+                karakter yang jujur, disiplin, dan bertanggung jawab.
+            </p>
+        </div>
+
+        <div class="article-card">
+            <h3>5.4 Peran Dosen dan Lembaga Pendidikan</h3>
+            <p>
+                Pencegahan plagiarisme tidak hanya menjadi tanggung
+                jawab mahasiswa, tetapi juga membutuhkan peran dosen
+                dan lembaga pendidikan.
+            </p>
+            <p>
+                Dosen dapat memberikan pemahaman mengenai teknik
+                penulisan akademik, cara mengutip, serta penggunaan
+                referensi yang benar.
+            </p>
+            <p>
+                Sementara itu, lembaga pendidikan perlu menyediakan
+                pedoman akademik yang jelas dan menerapkan aturan
+                secara adil terhadap pelanggaran plagiarisme.
+            </p>
+            <p>
+                Pendidikan mengenai integritas akademik juga perlu
+                diberikan secara berkelanjutan agar mahasiswa memahami
+                pentingnya menghasilkan karya yang jujur.
+            </p>
+        </div>
+
+        <div class="article-card">
+            <h3>5.5 Membangun Kebiasaan Berkarya secara Orisinal</h3>
+            <p>
+                Karya orisinal tidak selalu berarti karya yang
+                sepenuhnya belum pernah dibuat oleh orang lain.
+                Dalam proses belajar dan penelitian, seseorang tentu
+                menggunakan teori, referensi, dan pemikiran dari
+                berbagai sumber.
+            </p>
+            <p>
+                Hal yang membedakan karya yang bertanggung jawab
+                adalah bagaimana seseorang mengolah informasi tersebut,
+                mengembangkan pemikirannya sendiri, dan memberikan
+                pengakuan terhadap sumber yang digunakan.
+            </p>
+            <p>
+                Dengan demikian, budaya berkarya secara orisinal
+                dapat dibangun melalui kebiasaan membaca, berdiskusi,
+                berpikir kritis, dan menulis secara mandiri.
+            </p>
+        </div>
+
+        <div class="article-card">
+            <h3>5.6 Kesimpulan</h3>
+            <p>
+                Plagiarisme merupakan tindakan menggunakan ide,
+                tulisan, maupun karya orang lain tanpa memberikan
+                pengakuan yang sesuai. Tindakan ini dapat terjadi
+                dalam berbagai bidang, terutama pendidikan dan dunia
+                digital.
+            </p>
+            <p>
+                Penyebabnya beragam, mulai dari kurangnya pemahaman,
+                tekanan akademik, kemudahan akses internet, hingga
+                penyalahgunaan teknologi.
+            </p>
+            <p>
+                Dampak plagiarisme juga tidak dapat dianggap sepele
+                karena dapat merugikan penulis asli, menghambat
+                perkembangan kemampuan seseorang, serta menurunkan
+                kepercayaan terhadap dunia pendidikan.
+            </p>
+            <p>
+                Untuk menghindarinya, setiap orang perlu memahami
+                teknik parafrasa, menggunakan kutipan dengan benar,
+                mencantumkan daftar pustaka, dan memanfaatkan
+                teknologi secara bertanggung jawab.
+            </p>
+            <p>
+                Pada akhirnya, kejujuran merupakan hal yang jauh
+                lebih penting daripada sekadar mendapatkan nilai
+                tinggi atau menghasilkan karya yang terlihat
+                sempurna. Karya yang dibuat melalui proses sendiri
+                dan disertai penghargaan terhadap sumber lain akan
+                memiliki nilai yang lebih baik.
+            </p>
+        </div>
+
+        <div class="quote-box">
+            <p>
+                "Menghargai karya orang lain merupakan bagian dari
+                kejujuran. Sebuah karya tidak harus sempurna atau
+                sepenuhnya baru, tetapi harus dibuat dengan tanggung
+                jawab dan mencantumkan sumber yang digunakan."
+            </p>
+        </div>
+    </div>
+</section>
+
+<hr class="chapter-divider">
+
+<!-- PENUTUP DAN REFERENSI -->
+<section class="content-section" id="penutup">
+    <div class="container">
+        <div class="chapter-label">BAGIAN AKHIR</div>
+        <h2 class="chapter-heading">Penutup</h2>
+        <div class="gold-line"></div>
+
+        <div class="article-card">
+            <p>
+                Plagiarisme bukan hanya persoalan menyalin karya orang
+                lain, tetapi juga berkaitan dengan sikap dan tanggung
+                jawab seseorang dalam menggunakan pengetahuan.
+                Di tengah perkembangan teknologi yang semakin pesat,
+                kemampuan untuk membedakan penggunaan informasi yang
+                benar dan tindakan penjiplakan menjadi semakin penting.
+            </p>
+            <p>
+                Melalui buku ini, diharapkan pembaca dapat memahami
+                bahwa setiap ide dan karya memiliki nilai yang perlu
+                dihargai. Kejujuran dalam berkarya harus dimulai dari
+                kebiasaan sederhana, seperti mencantumkan sumber,
+                tidak mengakui karya orang lain sebagai milik sendiri,
+                dan berusaha mengembangkan pemikiran secara mandiri.
+            </p>
+            <p>
+                Tujuan pendidikan bukan hanya menghasilkan nilai yang
+                baik, tetapi juga membentuk pribadi yang jujur,
+                bertanggung jawab, dan mampu menghargai karya orang lain.
+            </p>
+        </div>
+
+        <h2 class="section-title mt-5">Daftar Pustaka</h2>
+        <div class="gold-line"></div>
+
+        <div class="article-card">
+            <ol>
+                <li class="mb-3">
+                    Kementerian Pendidikan Nasional Republik Indonesia.
+                    (2010). <em>Peraturan Menteri Pendidikan Nasional
+                    Nomor 17 Tahun 2010 tentang Pencegahan dan
+                    Penanggulangan Plagiat di Perguruan Tinggi.</em>
+                </li>
+
+                <li class="mb-3">
+                    American Psychological Association. (2020).
+                    <em>Publication Manual of the American Psychological
+                    Association</em> (7th ed.).
+                    American Psychological Association.
+                </li>
+
+                <li class="mb-3">
+                    Fishman, T. (Ed.). (2012).
+                    <em>The Fundamental Values of Academic Integrity</em>
+                    (2nd ed.). International Center for Academic Integrity.
+                </li>
+
+                <li class="mb-3">
+                    Pecorari, D. (2008).
+                    <em>Academic Writing and Plagiarism: A Linguistic
+                    Analysis.</em> Continuum.
+                </li>
+
+                <li>
+                    World Intellectual Property Organization.
+                    <em>What is Intellectual Property?</em>
+                    <a href="https://www.wipo.int/about-ip/en/"
+                       target="_blank" rel="noopener">
+                        https://www.wipo.int/about-ip/en/
+                    </a>
+                </li>
+            </ol>
+        </div>
+
+        <div class="text-center mt-5">
+            <p class="chapter-label">TERIMA KASIH TELAH MEMBACA</p>
+            <h2 class="section-title">Jujur dalam Berkarya,<br>Berani Menghasilkan Ide.</h2>
+            <div class="gold-line mx-auto"></div>
+            <p class="text-secondary">Muhamad Deri Saputra</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <p class="mb-2">
+            <strong>PLAGIARISME</strong>
+        </p>
+        <p class="small mb-2">
+            Memahami, Mengenali, dan Menghindari Penjiplakan Karya
+        </p>
+        <hr style="border-color:rgba(255,255,255,.15);">
+        <p class="mb-1">
+            &copy; 2026 <strong>Muhamad Deri Saputra</strong>
+        </p>
+        <p class="small mb-0">
+            <a href="https://www.dheyrhara.com" target="_blank" rel="noopener">
+                www.dheyrhara.com
+            </a>
+        </p>
+    </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<a href="#top" class="back-top no-print" title="Kembali ke atas">
+    ↑
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
